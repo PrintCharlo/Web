@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Cita {
+  id              String   @id @default(cuid())
+  paciente        String
+  telefono        String?
+  startAt         DateTime
+  durationMinutes Int      @default(60)
+  notas           String?
+  canal           String   @default("MANUAL") // MANUAL o WHATSAPP
+  createdAt       DateTime @default(now())
+}
